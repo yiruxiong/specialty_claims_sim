@@ -1,0 +1,16 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+[project]
+name = "specialty-claims-sim"
+version = "0.1.0"
+description = "Illustrative synthetic specialty insurance simulator"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "pandas>=2.1", "scipy>=1.11", "pydantic>=2.5", "pyyaml>=6", "pyarrow>=14", "duckdb>=1"]
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+notebooks = ["jupytext>=1.16", "ipykernel>=6", "matplotlib>=3.8"]
+[project.scripts]
+scsim = "specialty_claims_sim.cli:main"
+[tool.pytest.ini_options]
+testpaths = ["tests"]

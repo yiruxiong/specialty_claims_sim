@@ -1,0 +1,21 @@
+name: Validation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -e '.[dev,notebooks]'
+      - run: ruff check src tests notebooks && ruff format --check src tests notebooks
+      - run: pytest -q
+      - run: scsim --config configs/default.yaml --out outputs/ci --formats parquet csv duckdb
+      - run: |
+          for nb in notebooks/*.py; do python "$nb" || exit; done

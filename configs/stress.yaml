@@ -1,0 +1,10 @@
+# Illustrative inflation/catastrophe/data-quality stress, not Markel calibration.
+seed: 43
+n_policies: 2000
+inflation: 0.10
+catastrophe_rate: 2.0
+catastrophe_hit_probability: 0.2
+calendar_effects:
+  2022: 1.5
+missing_probability: 0.15
+quality_error_probability: 0.1
